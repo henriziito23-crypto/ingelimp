@@ -52,8 +52,8 @@ const SLIDER_PHOTOS = [
     image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=80",
     tag: "Innovación Digital",
     title: "Automatización Operativa",
-    subtitle: "Softwares adaptados a la necesidad de tu empresa con trazabilidad en tiempo real."
-  },^^
+    subtitle: "Softwares adaptados a la necesidad de tu empresa con trazabilidad en tiempo real.",
+  },
   {
     image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1400&q=80",
     tag: "Consultoría Especializada",
