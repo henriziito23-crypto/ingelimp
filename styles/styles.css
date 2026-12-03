@@ -1,0 +1,81 @@
+/* Cuadrícula técnica de ingeniería */
+.bg-engineering-grid {
+  background-color: #F4F7FB;
+  background-image:
+    linear-gradient(to right, rgba(11, 30, 59, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 30, 59, 0.045) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Sistema de Pestañas (SPA sin scroll eterno) */
+.tab-panel {
+  display: none;
+  animation: fadeTab 0.3s ease-out;
+}
+.tab-panel.active {
+  display: block;
+}
+
+@keyframes fadeTab {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.main-tab {
+  color: #475569;
+}
+.main-tab:hover {
+  color: #0056D2;
+  background: rgba(255, 255, 255, 0.7);
+}
+.main-tab.active {
+  background: #0B1E3B;
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(11, 30, 59, 0.18);
+}
+
+/* Slider del Simulador */
+input[type=range].ingelimp-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+input[type=range].ingelimp-slider::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0056D2 0%, #00A8E8 100%);
+}
+input[type=range].ingelimp-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: -7px;
+  background-color: #0B1E3B;
+  border: 3px solid #FFFFFF;
+  height: 22px;
+  width: 22px;
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(11, 30, 59, 0.35);
+}
+
+/* Carrusel de fotos */
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+.hero-slide.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+/* Flotación suave para el botón circular Cotizar Ahora */
+.btn-cotizar-float {
+  animation: floatQuote 3s ease-in-out infinite;
+}
+
+@keyframes floatQuote {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
