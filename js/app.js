@@ -469,10 +469,26 @@ function preselectServiceAndGo(serviceLabel) {
   switchTab("contacto");
 }
 
-// ================= 6. FORMULARIO DE COTIZACIÓN =================
-function handleLeadSubmit(e) {
+// ================= 6. FORMULARIO DE COTIZACIÓN (CONECTADO A SUPABASE + RESEND) =================
+const SUPABASE_EDGE_URL = "https://darkylhmhzvdvfgpmkaj.supabase.co/functions/v1/bright-responder";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRhcmt5bGhtaHp2ZHZmZ3Bta2FqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0MzgyNDcsImV4cCI6MjExMjAxNDI0N30.21nw2xrCh0-pXTF-8ulhzzQAS2trwNqO9hJOpHCmvsE";
+
+function extraerMetros(texto) {
+  if (!texto) return null;
+  const match = texto.match(/(\d+(?:[.,]\d+)?)\s*m²/i);
+  return match ? Number(match[1].replace(",", ".")) : null;
+}
+
+function extraerFrecuencia(texto) {
+  if (!texto) return null;
+  const match = texto.match(/Frecuencia:\s*([^|\n]+)/i);
+  return match ? match[1].trim() : null;
+}
+
+async function handleLeadSubmit(e) {
   e.preventDefault();
   const err = document.getElementById("form-error-box");
+  const btnSubmit = document.getElementById("btn-submit-lead");
   err.classList.add("hidden");
 
   const name = document.getElementById("lead-name").value.trim();
@@ -489,16 +505,56 @@ function handleLeadSubmit(e) {
     return;
   }
 
-  const ticket = "ING-" + Math.floor(1000 + Math.random() * 9000);
-  const summary = `SOLICITUD INGELIMP (${ticket})\nContacto: ${name}\nEmpresa: ${company}\nTeléfono: ${phone}\nCorreo: ${email}\nServicio: ${service}\nZona: ${zone}\nDetalle:\n${details}`;
+  if (btnSubmit) {
+    btnSubmit.disabled = true;
+    btnSubmit.textContent = "Enviando solicitud...";
+  }
 
-  document.getElementById("lead-ticket-id").textContent = ticket;
-  document.getElementById("lead-summary-text").textContent = summary;
-  document.getElementById("btn-mailto-lead").href = `mailto:cotizaciones@ingelimp.ec?subject=${encodeURIComponent(`[Lead ${ticket}] ${company}`)}&body=${encodeURIComponent(summary)}`;
-  document.getElementById("btn-whatsapp-lead").href = `https://wa.me/593999999999?text=${encodeURIComponent(summary)}`;
+  try {
+    const response = await fetch(SUPABASE_EDGE_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
+      },
+      body: JSON.stringify({
+        razon_social: company,
+        ciudad: zone,
+        nombre: name,
+        email: email,
+        telefono: phone,
+        servicio_solicitado: service,
+        metros_aprox: extraerMetros(details),
+        frecuencia: extraerFrecuencia(details),
+        mensaje: details,
+      }),
+    });
 
-  document.getElementById("lead-form").classList.add("hidden");
-  document.getElementById("lead-confirmation").classList.remove("hidden");
+    const data = await response.json();
+    if (!response.ok) {
+      throw new Error(data.error || "No se pudo registrar la solicitud.");
+    }
+
+    const ticket = data.codigo_cotizacion;
+    const summary = `SOLICITUD INGELIMP (${ticket})\nContacto: ${name}\nEmpresa: ${company}\nTeléfono: ${phone}\nCorreo: ${email}\nServicio: ${service}\nZona: ${zone}\nDetalle:\n${details}`;
+
+    document.getElementById("lead-ticket-id").textContent = ticket;
+    document.getElementById("lead-summary-text").textContent = summary;
+    document.getElementById("btn-mailto-lead").href = `mailto:cotizaciones@ingelimp.com?subject=${encodeURIComponent(`[Lead ${ticket}] ${company}`)}&body=${encodeURIComponent(summary)}`;
+    document.getElementById("btn-whatsapp-lead").href = `https://wa.me/593999999999?text=${encodeURIComponent(summary)}`;
+
+    document.getElementById("lead-form").classList.add("hidden");
+    document.getElementById("lead-confirmation").classList.remove("hidden");
+  } catch (error) {
+    err.textContent = "Hubo un problema al enviar. Intenta nuevamente o escríbenos a cotizaciones@ingelimp.com.";
+    err.classList.remove("hidden");
+    console.error("Error enviando cotización:", error);
+  } finally {
+    if (btnSubmit) {
+      btnSubmit.disabled = false;
+      btnSubmit.textContent = "Enviar Solicitud a cotizaciones@ingelimp.com";
+    }
+  }
 }
 
 function resetLeadForm() {
