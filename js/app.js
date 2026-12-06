@@ -25,7 +25,7 @@ const SLIDER_PHOTOS = [
     subtitle: "Estándares estrictos de inocuidad para plantas procesadoras y cocinas industriales."
   },
   {
-    image: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=80",
+    image: "img/comercial.png",
     tag: "Espacios Comerciales",
     title: "Limpieza y Desinfección Comercial",
     subtitle: "Mantenimiento continuo para oficinas, edificios corporativos e instituciones."
@@ -37,25 +37,25 @@ const SLIDER_PHOTOS = [
     subtitle: "Trabajos en alturas, sitios confinados, decapados, recubrimientos y tratamientos de piso."
   },
   {
-    image: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1400&q=80",
+    image: "img/auditorias.png",
     tag: "Cumplimiento Legal",
     title: "Capacitación en Normativas ACESS y ARCSA",
     subtitle: "Entrenamiento técnico y acompañamiento preventivo para cumplimiento sanitario."
   },
   {
-    image: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1400&q=80",
+    image: "img/capacitacion.png",
     tag: "Talento Especializado",
     title: "Escuela de Formación de Técnicos",
     subtitle: "Formación profesional de técnicos en higiene ambiental y bioseguridad aplicada."
   },
   {
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=80",
+    image: "img/calidad.png",
     tag: "Innovación Digital",
     title: "Automatización Operativa",
-    subtitle: "Softwares adaptados a la necesidad de tu empresa con trazabilidad en tiempo real.",
+    subtitle: "Softwares adaptados a la necesidad de tu empresa con trazabilidad en tiempo real."
   },
   {
-    image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1400&q=80",
+    image: "img/asesoria.png",
     tag: "Consultoría Especializada",
     title: "Asesoría Técnica en Limpieza y Desinfección",
     subtitle: "Diagnóstico integral, estandarización de procesos y optimización operativa."
@@ -113,7 +113,7 @@ function startAutoSlide() {
   slideTimer = setInterval(() => goToSlide(currentSlide + 1), 5000);
 }
 
-// ================= 2. NAVEGACIÓN POR PESTAÑAS =================
+// ================= 2. NAVEGACIÓN POR PESTAÑAS Y PORTAFOLIO =================
 function switchTab(tabId, closeMobile = false) {
   document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
   document.querySelectorAll(".main-tab").forEach(b => b.classList.remove("active"));
@@ -128,6 +128,28 @@ function switchTab(tabId, closeMobile = false) {
     if (mobileMenu) mobileMenu.classList.add("hidden");
   }
   window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function goToPortfolio(closeMobile = false) {
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".main-tab").forEach(b => b.classList.remove("active"));
+
+  const panel = document.getElementById("tab-inicio");
+  const btn = document.querySelector('.main-tab[data-tab="portafolio"]');
+  if (panel) panel.classList.add("active");
+  if (btn) btn.classList.add("active");
+
+  if (closeMobile) {
+    const mobileMenu = document.getElementById("mobile-menu");
+    if (mobileMenu) mobileMenu.classList.add("hidden");
+  }
+
+  setTimeout(() => {
+    const target = document.getElementById("portafolio-especializado");
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, 60);
 }
 
 // ================= 3. ESCENARIOS CONTROL OPERATIVO =================
@@ -156,51 +178,43 @@ const HERO_SCENARIOS = {
     auto: "Bitácora fotográfica antes/después",
     trace: "Actas de entrega de respaldo del servicio"
   },
-  
   registro: {
     badge: "Registro y monitoreo ambiental",
-    desc: "Control y monitoreo de la limpieza mediante tecnología de luminometría y mediciones de ATP, para verificar la eficacia de los procesos de limpieza y desinfección,.",
+    desc: "Control y monitoreo de la limpieza mediante tecnología de luminometría y mediciones de ATP, para verificar la eficacia de los procesos de limpieza y desinfección.",
     auto: "Monitoreo ambiental y muestreo en tiempo real",
-    trace: "Manual de Bioseguridad del MSP 2016 - Hospital of Infection"
+    trace: "Manual de Bioseguridad del MSP 2016"
   },
-    
   capacitacion: {
-    badge: "Capacitación en normativas ACCESS y ARCSA",
-    desc: "Formación especializada en normativas sanitarias, protocolos de limpieza y desinfección, bioseguridad y requisitos establecidos por la autoridad sanitaria (ACESS), fortaleciendo el cumplimiento normativo y la calidad de los servicios.",
+    badge: "Capacitación en normativas ACESS y ARCSA",
+    desc: "Formación especializada en normativas sanitarias, protocolos de limpieza y desinfección, bioseguridad y requisitos establecidos por la autoridad sanitaria (ACESS y ARCSA).",
     auto: "Capacitaciones y evaluaciones de cumplimiento",
-    trace: "Certificados, registros de asistencia y evidencias de capacitación"
+    trace: "Certificados, registros de asistencia y evidencias"
   },
-    
   formacion: {
     badge: "Formación profesional",
     desc: "Capacitación continua del personal en técnicas especializadas de limpieza, desinfección, bioseguridad, seguridad laboral y manejo adecuado de equipos y productos.",
     auto: "Programas de capacitación y evaluación",
     trace: "Certificados, registros y evidencias de formación"
-},
-
+  },
   alimentos: {
     badge: "Industria alimentaria",
     desc: "Protocolos especializados de limpieza y desinfección en instalaciones alimentarias, aplicando controles de higiene, prevención de contaminación cruzada y cumplimiento de normas de inocuidad.",
     auto: "Control y monitoreo mediante luminometría ATP",
     trace: "Registros de limpieza, desinfección y control de higiene"
-},
-
+  },
   automatizacion: {
     badge: "Automatización operativa",
     desc: "Digitalización y optimización de los procesos de limpieza mediante herramientas tecnológicas para gestionar personal, controlar actividades, registrar asistencias y supervisar operaciones en tiempo real.",
     auto: "Reportes digitales y seguimiento operativo",
     trace: "Registros de asistencia, fotografías y reportes de gestión"
-},
-
-    
+  },
   asesoria: {
     badge: "Asesoría técnica",
     desc: "Acompañamiento especializado para diseñar, implementar y optimizar planes de limpieza y desinfección, establecer protocolos de trabajo y mejorar los estándares de higiene y seguridad.",
-    auto: "Diágnostico y planes de mejora",
+    auto: "Diagnóstico y planes de mejora",
     trace: "Informes técnicos, protocolos y recomendaciones"
-  },
   }
-
+};
 
 function setHeroScenario(key) {
   const d = HERO_SCENARIOS[key];
@@ -223,244 +237,15 @@ function setHeroScenario(key) {
   });
 }
 
-// ================= 4. SERVICIOS Y MÉTODOS / PROCESOS =================
-const SERVICES_DATA = [
-  {
-    id: "corp-oficinas",
-    category: "corporativo",
-    categoryLabel: "Corporativo & Oficinas",
-    title: "Mantenimiento Integral Corporativo",
-    protocol: "POE-CORP-01",
-    dilution: "Amonio Cuaternario 5ta Gen (1:128) + Neutro pH 7",
-    deliverable: "Bitácora diaria de áreas + Control de insumos",
-    description: "Limpieza programada de oficinas, salas de directorio y baterías sanitarias sin interrumpir tu operación.",
-    steps: [
-      "Clasificación de superficies delicadas (madera, vidrio, acero, estaciones IT).",
-      "Desinfección de puntos de alto contacto con microfibra codificada.",
-      "Aspirado HEPA y mopeado húmedo con detergente neutro de secado rápido.",
-      "Sanitización de baños y cafetería con registro en checklist."
-    ]
-  },
-  {
-    id: "clinico-bio",
-    category: "clinico",
-    categoryLabel: "Clínico & Bioseguridad",
-    title: "Desinfección Clínica & Áreas Críticas",
-    protocol: "POE-BIO-04",
-    dilution: "Peróxido de Hidrógeno Acelerado / Ácido Peracético",
-    deliverable: "Certificado de desinfección + Trazabilidad sanitaria",
-    description: "Saneamiento especializado para clínicas, consultorios y laboratorios bajo normativa sanitaria.",
-    steps: [
-      "Aislamiento preventivo y colocación de EPP completo.",
-      "Limpieza mecánica unidireccional (de lo más limpio a lo más contaminado).",
-      "Aplicación de desinfectante hospitalario respetando tiempos de contacto.",
-      "Nebulización fría ULV y verificación final con lista de chequeo."
-    ]
-  },
-  {
-    id: "industrial-bpm",
-    category: "industrial",
-    categoryLabel: "Industrial & BPM",
-    title: "Saneamiento Industrial & Plantas BPM",
-    protocol: "POE-IND-07",
-    dilution: "Desengrasante Alcalino Grado Alimenticio + Sanitizante",
-    deliverable: "Informe técnico POES + Fichas MSDS",
-    description: "Limpieza técnica para plantas procesadoras, bodegas logísticas y cocinas industriales.",
-    steps: [
-      "Bloqueo seguro de equipos y remoción en seco de residuos.",
-      "Espumado controlado con desengrasante alcalino calibrado.",
-      "Hidrolavado a presión regulada y sanitización de superficies.",
-      "Secado técnico y firma de conformidad con jefe de planta."
-    ]
-  },
-  {
-    id: "post-construccion",
-    category: "postconstruccion",
-    categoryLabel: "Post-Construcción",
-    title: "Limpieza Fina Post-Construcción",
-    protocol: "POE-OBRA-02",
-    dilution: "Desincrustante ácido tamponado (1:20) + Neutralizador",
-    deliverable: "Acta de entrega llave en mano por ambiente",
-    description: "Eliminación técnica de polvo fino, restos de cemento, pintura y silicona sin rayar acabados.",
-    steps: [
-      "Aspirado industrial de polvo fino en techos, luminarias y rieles.",
-      "Remoción controlada de cemento y pintura en vidrios y marcos.",
-      "Lavado rotativo de pisos y neutralización inmediata del pH.",
-      "Pulido final de griferías, espejos y fachadas."
-    ]
-  },
-  {
-    id: "pisos-fachadas",
-    category: "pisos",
-    categoryLabel: "Pisos & Fachadas",
-    title: "Tratamiento de Pisos, Cristalizado & Vidrios",
-    protocol: "POE-SUP-05",
-    dilution: "Sellador polimérico alto tráfico / Agua desmineralizada",
-    deliverable: "Recuperación de brillo y protección antideslizante",
-    description: "Decapado, sellado, abrillantado de pisos duros y lavado técnico de fachadas acristaladas.",
-    steps: [
-      "Diagnóstico de porosidad y selección de discos abrasivos.",
-      "Decapado profundo para retirar ceras antiguas o suciedad incrustada.",
-      "Aplicación de sellador polimérico o cristalizado con máquina rotativa.",
-      "Lavado de ventanales sin marcas calcáreas con pértigas."
-    ]
-  }
-];
-
-function renderServices(filter = "todos") {
-  const grid = document.getElementById("services-grid");
-  if (!grid) return;
-
-  const list = filter === "todos" ? SERVICES_DATA : SERVICES_DATA.filter(s => s.category === filter);
-
-  grid.innerHTML = list.map(s => `
-    <article class="bg-white rounded-3xl border border-slate-200 hover:border-ingelimp-cobalt/50 shadow-sm hover:shadow-xl transition-all p-6 flex flex-col justify-between">
-      <div>
-        <div class="flex items-center justify-between gap-2 mb-3">
-          <span class="text-[11px] font-bold uppercase text-ingelimp-cobalt bg-ingelimp-cobalt/10 px-3 py-1 rounded-full">${s.categoryLabel}</span>
-          <span class="text-[11px] font-mono text-slate-400">${s.protocol}</span>
-        </div>
-        <h3 class="font-display text-lg font-extrabold text-ingelimp-navy mb-2">${s.title}</h3>
-        <p class="text-xs text-slate-600 leading-relaxed mb-4">${s.description}</p>
-        <div class="bg-ingelimp-slate rounded-2xl p-3.5 text-xs space-y-1.5 mb-5">
-          <div><span class="text-slate-500 block">Dilución:</span><strong class="text-ingelimp-navy">${s.dilution}</strong></div>
-          <div><span class="text-slate-500 block">Entregable:</span><span class="text-slate-700">${s.deliverable}</span></div>
-        </div>
-      </div>
-      <div class="flex gap-2">
-        <button type="button" onclick="openProtocolModal('${s.id}')" class="flex-1 bg-ingelimp-slate hover:bg-slate-200 text-ingelimp-navy font-bold text-xs py-2.5 rounded-xl">Ver Proceso</button>
-        <button type="button" onclick="preselectServiceAndGo('${s.categoryLabel}')" class="flex-1 bg-ingelimp-cobalt hover:bg-ingelimp-navy text-white font-bold text-xs py-2.5 rounded-xl">Cotizar</button>
-      </div>
-    </article>
-  `).join("");
-}
-
-function toggleAddProcessBox() {
-  const box = document.getElementById("add-process-box");
-  if (box) box.classList.toggle("hidden");
-}
-
-function addCustomProcess() {
-  const title = document.getElementById("new-proc-title").value.trim();
-  const dilution = document.getElementById("new-proc-dilution").value.trim() || "Dilución calibrada según ficha técnica";
-  const category = document.getElementById("new-proc-cat").value;
-  const stepsRaw = document.getElementById("new-proc-steps").value.trim();
-  if (!title) return;
-
-  const steps = stepsRaw ? stepsRaw.split(";").map(s => s.trim()).filter(Boolean) : ["Inspección inicial", "Aplicación de protocolo", "Verificación de calidad"];
-  SERVICES_DATA.unshift({
-    id: "custom-" + Date.now(),
-    category,
-    categoryLabel: category.toUpperCase(),
-    title,
-    protocol: "POE-CUSTOM",
-    dilution,
-    deliverable: "Checklist de verificación INGELIMP",
-    description: "Procedimiento operativo personalizado cargado en el catálogo técnico.",
-    steps
-  });
-
-  document.getElementById("new-proc-title").value = "";
-  document.getElementById("new-proc-dilution").value = "";
-  document.getElementById("new-proc-steps").value = "";
-  toggleAddProcessBox();
-  renderServices("todos");
-}
-
-function openProtocolModal(id) {
-  const s = SERVICES_DATA.find(item => item.id === id);
-  if (!s) return;
-  document.getElementById("modal-badge").textContent = s.protocol;
-  document.getElementById("modal-title").textContent = s.title;
-  document.getElementById("modal-dilution").textContent = s.dilution;
-  document.getElementById("modal-deliverable").textContent = s.deliverable;
-  document.getElementById("modal-steps").innerHTML = s.steps.map((st, idx) => `
-    <li class="flex items-start gap-3 bg-slate-50 p-3 rounded-xl border border-slate-100">
-      <span class="w-6 h-6 rounded-lg bg-ingelimp-navy text-white font-bold text-xs flex items-center justify-center shrink-0">${idx + 1}</span>
-      <span>${st}</span>
-    </li>
-  `).join("");
-  document.getElementById("modal-quote-btn").onclick = () => {
-    closeProtocolModal();
-    preselectServiceAndGo(s.categoryLabel);
-  };
-  const modal = document.getElementById("protocol-modal");
-  modal.classList.remove("hidden");
-  modal.classList.add("flex");
-}
-
-function closeProtocolModal() {
-  const modal = document.getElementById("protocol-modal");
-  modal.classList.add("hidden");
-  modal.classList.remove("flex");
-}
-
-// ================= 5. SIMULADOR TÉCNICO =================
-let simState = { type: "Corporativo & Oficinas", area: 650, freq: "Diario", crit: "Alto Tráfico" };
-
-function setSimOption(kind, value) {
-  simState[kind] = value;
-  const selector = kind === "freq" ? ".sim-freq-btn" : ".sim-crit-btn";
-  document.querySelectorAll(selector).forEach(btn => {
-    const active = btn.dataset.val === value;
-    btn.classList.toggle("bg-ingelimp-cobalt", active);
-    btn.classList.toggle("text-white", active);
-    btn.classList.toggle("bg-ingelimp-slate", !active);
-    btn.classList.toggle("text-slate-700", !active);
-  });
-  updateSimulator();
-}
-
-function updateSimulator() {
-  const typeEl = document.getElementById("sim-type");
-  const areaEl = document.getElementById("sim-area");
-  if (!typeEl || !areaEl) return;
-
-  simState.type = typeEl.value;
-  simState.area = parseInt(areaEl.value, 10);
-  document.getElementById("sim-area-val").textContent = simState.area.toLocaleString("es-EC");
-  document.getElementById("sim-code").textContent = `REF-ING-${simState.area}`;
-
-  let rate = 220;
-  if (simState.type === "Clínico & Bioseguridad" || simState.crit === "Área Crítica-Estéril") rate = 130;
-  else if (simState.type === "Post-Construcción") rate = 110;
-  else if (simState.type === "Industrial & BPM") rate = 180;
-  else if (simState.crit === "Alto Tráfico") rate = 190;
-
-  const totalHours = simState.area / rate;
-  const techs = Math.max(1, Math.min(12, Math.ceil(totalHours / 3.5)));
-  const hours = Math.max(1.5, Math.round((totalHours / techs) * 2) / 2);
-
-  document.getElementById("sim-res-staff").textContent = `${techs} ${techs === 1 ? "Técnico" : "Técnicos"}`;
-  document.getElementById("sim-res-time").textContent = `${hours} Horas`;
-
-  let proto = "Amonio Cuaternario 5ta Gen (1:128) + Neutro pH 7";
-  let equip = "Dosificador calibrado + Aspiración HEPA + Código 4 colores";
-  if (simState.type === "Clínico & Bioseguridad" || simState.crit === "Área Crítica-Estéril") {
-    proto = "Desinfección Alto Nivel (Peróxido Acelerado) + ULV";
-    equip = "Nebulizador ULV + Paños codificados + Bitácora sanitaria";
-  } else if (simState.type === "Industrial & BPM") {
-    proto = "Desengrasante Alcalino BPM + Sanitizante POES";
-    equip = "Espumadora calibrada + Hidrolavadora + Fichas MSDS";
-  } else if (simState.type === "Post-Construcción") {
-    proto = "Desincrustante Tamponado (1:20) + Neutralización pH";
-    equip = "Aspiradora polvo fino + Rotativa de pisos + Rasquetas";
-  }
-  document.getElementById("sim-res-protocol").textContent = proto;
-  document.getElementById("sim-res-equip").textContent = equip;
-}
-
-function transferSimulatorToForm() {
-  const details = `[Simulación INGELIMP]\n• Área: ${simState.area} m² | Frecuencia: ${simState.freq} | Criticidad: ${simState.crit}\n• Estimación: ${document.getElementById("sim-res-staff").textContent} (${document.getElementById("sim-res-time").textContent})\n• Protocolo: ${document.getElementById("sim-res-protocol").textContent}`;
-  document.getElementById("lead-details").value = details;
-  preselectServiceAndGo(simState.type);
-}
-
-function preselectServiceAndGo(serviceLabel) {
+// ================= 4. PRESELECCIÓN DE SERVICIO =================
+function preselectServiceAndGo(serviceValue) {
   const sel = document.getElementById("lead-service");
-  if (sel) {
+  if (sel && serviceValue) {
+    const target = serviceValue.toLowerCase();
     for (let i = 0; i < sel.options.length; i++) {
-      if (sel.options[i].value.toLowerCase().includes(serviceLabel.toLowerCase())) {
+      const optVal = sel.options[i].value.toLowerCase();
+      const optTxt = sel.options[i].text.toLowerCase();
+      if (optVal === target || optVal.includes(target) || target.includes(optVal) || optTxt.includes(target)) {
         sel.selectedIndex = i;
         break;
       }
@@ -469,9 +254,10 @@ function preselectServiceAndGo(serviceLabel) {
   switchTab("contacto");
 }
 
-// ================= 6. FORMULARIO DE COTIZACIÓN (CONECTADO A SUPABASE + RESEND) =================
+// ================= 5. FORMULARIO DE COTIZACIÓN (SUPABASE + RESEND + WHATSAPP) =================
 const SUPABASE_EDGE_URL = "https://darkylhmhzvdvfgpmkaj.supabase.co/functions/v1/bright-responder";
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRhcmt5bGhtaHp2ZHZmZ3Bta2FqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0MzgyNDcsImV4cCI6MjExMjAxNDI0N30.21nw2xrCh0-pXTF-8ulhzzQAS2trwNqO9hJOpHCmvsE";
+const INGELIMP_WHATSAPP = "593963244022";
 
 function extraerMetros(texto) {
   if (!texto) return null;
@@ -492,18 +278,26 @@ async function handleLeadSubmit(e) {
   err.classList.add("hidden");
 
   const name = document.getElementById("lead-name").value.trim();
-  const company = document.getElementById("lead-company").value.trim();
+  const company = document.getElementById("lead-company").value.trim() || "Persona Natural / No especificada";
   const phone = document.getElementById("lead-phone").value.trim();
-  const email = document.getElementById("lead-email").value.trim();
-  const service = document.getElementById("lead-service").value;
-  const zone = document.getElementById("lead-zone").value;
-  const details = document.getElementById("lead-details").value.trim() || "Requiere inspección técnica.";
+  const rawEmail = document.getElementById("lead-email").value.trim();
+  const details = document.getElementById("lead-details").value.trim();
 
-  if (!name || !company || !phone || !email.includes("@")) {
-    err.textContent = "Completa nombre, empresa, teléfono y un correo válido.";
+  if (!name || !phone || !details) {
+    err.textContent = "Por favor ingresa tu nombre, teléfono y describe el servicio que necesitas.";
     err.classList.remove("hidden");
     return;
   }
+
+  if (rawEmail && !rawEmail.includes("@")) {
+    err.textContent = "El correo electrónico ingresado no es válido (o déjalo vacío si no dispones).";
+    err.classList.remove("hidden");
+    return;
+  }
+
+  const emailParaMostrar = rawEmail || "No proporcionado";
+  const service = "Ver detalle del cliente";
+  const zone = "Ver detalle del cliente";
 
   if (btnSubmit) {
     btnSubmit.disabled = true;
@@ -521,7 +315,7 @@ async function handleLeadSubmit(e) {
         razon_social: company,
         ciudad: zone,
         nombre: name,
-        email: email,
+        email: rawEmail || null,
         telefono: phone,
         servicio_solicitado: service,
         metros_aprox: extraerMetros(details),
@@ -536,12 +330,29 @@ async function handleLeadSubmit(e) {
     }
 
     const ticket = data.codigo_cotizacion;
-    const summary = `SOLICITUD INGELIMP (${ticket})\nContacto: ${name}\nEmpresa: ${company}\nTeléfono: ${phone}\nCorreo: ${email}\nServicio: ${service}\nZona: ${zone}\nDetalle:\n${details}`;
+    const summary = `SOLICITUD INGELIMP (${ticket})\nContacto: ${name}\nEmpresa: ${company}\nTeléfono: ${phone}\nCorreo: ${emailParaMostrar}\nDetalle y Sector:\n${details}`;
+
+    const mensajeWhatsApp = `Hola INGELIMP, acabo de registrar mi solicitud de cotización (${ticket}) en la web.\n\n*Nombre:* ${name}\n*Empresa:* ${company}\n*Teléfono:* ${phone}\n*Detalle:* ${details}\n\nQuedo atento a su respuesta.`;
 
     document.getElementById("lead-ticket-id").textContent = ticket;
     document.getElementById("lead-summary-text").textContent = summary;
-    document.getElementById("btn-mailto-lead").href = `mailto:cotizaciones@ingelimp.com?subject=${encodeURIComponent(`[Lead ${ticket}] ${company}`)}&body=${encodeURIComponent(summary)}`;
-    document.getElementById("btn-whatsapp-lead").href = `https://wa.me/593999999999?text=${encodeURIComponent(summary)}`;
+
+    const btnMailto = document.getElementById("btn-mailto-lead");
+    const btnWhatsapp = document.getElementById("btn-whatsapp-lead");
+
+    if (btnMailto) {
+      if (rawEmail) {
+        btnMailto.classList.remove("hidden");
+        btnMailto.href = `mailto:cotizaciones@ingelimp.com?subject=${encodeURIComponent(`[Lead ${ticket}] ${company}`)}&body=${encodeURIComponent(summary)}`;
+      } else {
+        btnMailto.classList.add("hidden");
+      }
+    }
+
+    if (btnWhatsapp) {
+      btnWhatsapp.textContent = "Confirmar por WhatsApp";
+      btnWhatsapp.href = `https://wa.me/${INGELIMP_WHATSAPP}?text=${encodeURIComponent(mensajeWhatsApp)}`;
+    }
 
     document.getElementById("lead-form").classList.add("hidden");
     document.getElementById("lead-confirmation").classList.remove("hidden");
@@ -556,20 +367,20 @@ async function handleLeadSubmit(e) {
     }
   }
 }
-
 function resetLeadForm() {
   document.getElementById("lead-form").reset();
   document.getElementById("lead-confirmation").classList.add("hidden");
   document.getElementById("lead-form").classList.remove("hidden");
 }
 
-// ================= 7. DETALLE DE LOS 10 SERVICIOS EN INICIO (FOTO + TIRA) =================
+// ================= 6. PORTAFOLIO ESPECIALIZADO (10 SERVICIOS EN INICIO) =================
 const HOME_SERVICES_DETAIL = [
   {
     num: "01",
     tag: "Control Sanitario",
     title: "Registro y Monitoreo Ambiental (Hospitalario y Alimenticio)",
-    image: "https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=1000&q=80",
+    formValue: "Registro y Monitoreo Ambiental",
+    image: "img/monitoreo.png",
     desc: "Aplicamos control estadístico mediante técnicas de luminometría para validar el cumplimiento de estándares internacionales de RLU. Te ayudamos a disminuir el ATP en tus zonas de alto riesgo, transformando la limpieza en resultados medibles y confiables.",
     bullets: [
       "Control estadístico de RLU con luminometría de alta precisión.",
@@ -581,7 +392,8 @@ const HOME_SERVICES_DETAIL = [
     num: "02",
     tag: "Bioseguridad",
     title: "Limpieza y Desinfección Hospitalaria",
-    image: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1000&q=80",
+    formValue: "Limpieza y desinfección Hospitalaria",
+    image: "img/hospitlario.png",
     desc: "Cuidamos a tus pacientes y equipo médico con protocolos diferenciados para áreas críticas, semicríticas y no críticas, asegurando ambientes seguros y libres de contaminación cruzada.",
     bullets: [
       "Desinfección terminal y concurrente de alto nivel.",
@@ -593,7 +405,8 @@ const HOME_SERVICES_DETAIL = [
     num: "03",
     tag: "Plantas y Bodegas",
     title: "Limpieza y Desinfección Industrial",
-    image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1000&q=80",
+    formValue: "Limpieza y desinfección Industrial",
+    image: "img/industrial.png",
     desc: "Nos integramos al ritmo de tu planta de producción o centro logístico con procesos eficientes y seguros que mantienen tu infraestructura impecable sin frenar tu operación.",
     bullets: [
       "Desengrasado técnico y remoción de suciedad pesada.",
@@ -605,7 +418,8 @@ const HOME_SERVICES_DETAIL = [
     num: "04",
     tag: "Inocuidad BPM",
     title: "Limpieza y Desinfección Alimenticia",
-    image: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1000&q=80",
+    formValue: "Limpieza y desinfección Alimenticia",
+    image: "img/alimenticio.png",
     desc: "Respaldamos la inocuidad de tus productos bajo Buenas Prácticas de Manufactura (BPM) y POES, cuidando cada línea de proceso, cocina industrial y cuarto frío.",
     bullets: [
       "Químicos grado alimenticio con registro sanitario y MSDS.",
@@ -617,7 +431,8 @@ const HOME_SERVICES_DETAIL = [
     num: "05",
     tag: "Espacios Comerciales",
     title: "Limpieza y Desinfección Comercial",
-    image: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=80",
+    formValue: "Limpieza y desinfección Comercial",
+    image: "img/comercial.png",
     desc: "Mantenemos tus oficinas, edificios corporativos, instituciones educativas y locales comerciales con una imagen impecable que proyecta confianza a tus clientes y colaboradores.",
     bullets: [
       "Supervisión continua con control digital por turno.",
@@ -629,19 +444,21 @@ const HOME_SERVICES_DETAIL = [
     num: "06",
     tag: "Operaciones Técnicas",
     title: "Limpiezas Especiales y Fin de Obra",
-    image: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1000&q=80",
+    formValue: "Limpiezas especiales (alturas, sitios confinados, lavados de piso)",
+    image: "img/CISTERNAS.png",
     desc: "Resolvemos los retos más exigentes con maquinaria profesional y personal certificado, recuperando superficies y dejando tus proyectos listos para estrenar.",
     bullets: [
       "Trabajos en alturas y espacios confinados bajo normas SST.",
       "Decapados, recubrimientos, sellados y tratamientos de pisos.",
-      "Limpieza fina post-construcción con entrega llave en mano."
+      "Limpieza fina post-construcción (fin de obra))."
     ]
   },
   {
     num: "07",
     tag: "Cumplimiento Legal",
     title: "Capacitación en Normativas ACESS y ARCSA",
-    image: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1000&q=80",
+    formValue: "Capacitación normativa ACESS y ARCSA",
+    image: "img/auditorias.png",
     desc: "Preparamos a tu equipo con formación práctica y actualizada para superar auditorías sanitarias con total seguridad y respaldo técnico.",
     bullets: [
       "Acompañamiento práctico en requisitos ACESS y ARCSA.",
@@ -653,7 +470,8 @@ const HOME_SERVICES_DETAIL = [
     num: "08",
     tag: "Talento Especializado",
     title: "Escuela de Formación de Técnicos en Higiene Ambiental",
-    image: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1000&q=80",
+    formValue: "Capacitación para técnicos en limpieza",
+    image: "img/capacitacion.png",
     desc: "Profesionalizamos el oficio de la limpieza formando operarios y supervisores con criterio técnico, bioseguridad aplicada y disciplina operativa.",
     bullets: [
       "Entrenamiento teórico y práctico directamente en campo.",
@@ -665,7 +483,8 @@ const HOME_SERVICES_DETAIL = [
     num: "09",
     tag: "Innovación Digital",
     title: "Automatización Operativa",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80",
+    formValue: "Automatización Operativa",
+    image: "img/calidad.png",
     desc: "Diseñamos e implementamos softwares adaptados a la necesidad de tu empresa para que controles tu operación, trazabilidad y calidad en tiempo real desde cualquier dispositivo.",
     bullets: [
       "Control de ejecución por áreas mediante códigos QR.",
@@ -677,7 +496,8 @@ const HOME_SERVICES_DETAIL = [
     num: "10",
     tag: "Consultoría Estratégica",
     title: "Asesoría Técnica en Limpieza y Desinfección",
-    image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1000&q=80",
+    formValue: "Asesoría Técnica en higiene ambiental",
+    image: "img/asesoria.png",
     desc: "Te acompañamos como socio técnico para diagnosticar tu operación actual, estandarizar procedimientos y optimizar tus costos sin sacrificar calidad sanitaria.",
     bullets: [
       "Diseño de manuales operativos (POEs) y matrices de trabajo.",
@@ -695,7 +515,6 @@ function renderHomeServicesDetail() {
     const isReversed = idx % 2 !== 0;
     return `
       <article class="bg-white rounded-3xl overflow-hidden shadow-lg border border-slate-200/80 hover:border-ingelimp-cobalt/40 transition-all grid lg:grid-cols-12 items-stretch">
-        <!-- Foto con altura controlada para evitar huecos blancos -->
         <div class="lg:col-span-5 relative h-56 sm:h-64 lg:h-[300px] overflow-hidden ${isReversed ? "lg:order-2" : ""}">
           <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover object-center" />
           <div class="absolute top-4 left-4 flex items-center gap-2">
@@ -704,7 +523,6 @@ function renderHomeServicesDetail() {
           </div>
         </div>
 
-        <!-- Tira de detalle compacta -->
         <div class="lg:col-span-7 p-6 sm:p-7 flex flex-col justify-between gap-4 ${isReversed ? "lg:order-1" : ""}">
           <div class="space-y-2.5">
             <h3 class="font-display text-xl sm:text-2xl font-extrabold text-ingelimp-navy leading-snug">${item.title}</h3>
@@ -721,7 +539,7 @@ function renderHomeServicesDetail() {
 
           <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
             <span class="text-xs font-semibold text-slate-400">Aliado estratégico INGELIMP</span>
-            <button type="button" onclick="quoteSpecificService('${item.title.replace(/'/g, "\\'")}')" class="bg-ingelimp-cobalt hover:bg-ingelimp-navy text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl shadow-sm transition-all">
+            <button type="button" onclick="quoteSpecificService('${item.title.replace(/'/g, "\\'")}', '${item.formValue.replace(/'/g, "\\'")}')" class="bg-ingelimp-cobalt hover:bg-ingelimp-navy text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl shadow-sm transition-all">
               Cotizar este servicio →
             </button>
           </div>
@@ -731,20 +549,18 @@ function renderHomeServicesDetail() {
   }).join("");
 }
 
-function quoteSpecificService(serviceTitle) {
+function quoteSpecificService(serviceTitle, formValue) {
   const detailsBox = document.getElementById("lead-details");
   if (detailsBox) {
     detailsBox.value = `Interés en el servicio: ${serviceTitle}\nÁrea aproximada (m²) / detalles: `;
   }
-  preselectServiceAndGo(serviceTitle);
+  preselectServiceAndGo(formValue || serviceTitle);
 }
 
-// ================= 8. INICIALIZACIÓN =================
+// ================= 7. INICIALIZACIÓN =================
 document.addEventListener("DOMContentLoaded", () => {
   initSlider();
   renderHomeServicesDetail();
-  renderServices("todos");
-  updateSimulator();
 
   const mobileBtn = document.getElementById("mobile-menu-btn");
   if (mobileBtn) {
@@ -752,14 +568,4 @@ document.addEventListener("DOMContentLoaded", () => {
       document.getElementById("mobile-menu").classList.toggle("hidden");
     });
   }
-
-  document.querySelectorAll(".filter-tab").forEach(tab => {
-    tab.addEventListener("click", () => {
-      document.querySelectorAll(".filter-tab").forEach(t => {
-        t.className = "filter-tab bg-ingelimp-slate text-slate-700 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold";
-      });
-      tab.className = "filter-tab active bg-ingelimp-navy text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-bold";
-      renderServices(tab.dataset.filter);
-    });
-  });
 });

@@ -11,35 +11,35 @@
 
 .ingelimp-mascot-dock {
   position: fixed;
-  bottom: 16px;
-  right: 18px;
+  bottom: 14px;
+  right: 16px;
   z-index: 9999;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.3rem;
+  gap: 0.25rem;
 }
 
 .speech-bubble {
   background: linear-gradient(135deg, var(--bot-navy) 0%, var(--bot-cobalt) 100%);
   color: var(--bot-white);
-  padding: 0.52rem 1.05rem;
-  border-radius: 16px 16px 4px 16px;
+  padding: 0.4rem 0.85rem;
+  border-radius: 14px 14px 4px 14px;
   font-weight: 800;
-  font-size: 0.9rem;
-  letter-spacing: 0.3px;
-  box-shadow: 0 10px 24px rgba(0, 86, 210, 0.38);
+  font-size: 0.78rem;
+  letter-spacing: 0.2px;
+  box-shadow: 0 8px 20px rgba(0, 86, 210, 0.35);
   cursor: pointer;
   display: flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.4rem;
   animation: floatBubble 2.6s ease-in-out infinite;
   border: 1.5px solid rgba(255, 255, 255, 0.3);
 }
 
 .speech-bubble .pulse-dot {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: #4ADE80;
   box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.35);
@@ -47,35 +47,35 @@
 
 @keyframes floatBubble {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-5px); }
+  50% { transform: translateY(-4px); }
 }
 
-/* Botón transparente para que el robot flote grande y limpio */
+/* Botón transparente compacto */
 .mascot-trigger {
   background: transparent;
   border: none;
   padding: 0;
   cursor: pointer;
-  filter: drop-shadow(0 12px 18px rgba(11, 30, 59, 0.28));
+  filter: drop-shadow(0 10px 14px rgba(11, 30, 59, 0.26));
   transition: transform 0.25s ease, filter 0.25s ease;
 }
 
 .mascot-trigger:hover {
-  transform: translateY(-6px) scale(1.05);
-  filter: drop-shadow(0 18px 24px rgba(0, 86, 210, 0.38));
+  transform: translateY(-5px) scale(1.05);
+  filter: drop-shadow(0 14px 20px rgba(0, 86, 210, 0.38));
 }
 
 .robot-svg {
   display: block;
-  width: 175px;
+  width: 118px;
   height: auto;
 }
 
-/* El chat se abre junto al robot en escritorio para no cortarse arriba */
+/* El chat se abre junto al robot en escritorio */
 .ingelimp-chat-box {
   position: fixed;
-  bottom: 24px;
-  right: 205px;
+  bottom: 20px;
+  right: 148px;
   width: 390px;
   max-width: calc(100vw - 28px);
   background: var(--bot-white);
@@ -250,7 +250,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
-  max-height: 105px;
+  max-height: 120px;
   overflow-y: auto;
 }
 
@@ -259,8 +259,8 @@
   color: var(--bot-cobalt);
   border: 1px solid rgba(0, 86, 210, 0.22);
   border-radius: 999px;
-  padding: 0.38rem 0.8rem;
-  font-size: 0.78rem;
+  padding: 0.36rem 0.75rem;
+  font-size: 0.76rem;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.18s;
@@ -317,11 +317,15 @@
 /* Ajuste responsivo para celulares */
 @media (max-width: 640px) {
   .robot-svg {
-    width: 120px;
+    width: 86px;
     height: auto;
+  }
+  .speech-bubble {
+    font-size: 0.7rem;
+    padding: 0.32rem 0.7rem;
   }
   .ingelimp-chat-box {
     right: 14px;
-    bottom: 175px;
+    bottom: 135px;
   }
 }

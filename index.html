@@ -6,6 +6,7 @@
   <title>INGELIMP Ecuador | Ingeniería de Limpieza Industrial, Hospitalaria y Bioseguridad</title>
   <meta name="description" content="Empresa de limpieza profesional en Ecuador: desinfección hospitalaria, limpieza industrial BPM, fin de obra y monitoreo ambiental en Quito, Valles, Machachi, Latacunga, Ambato e Ibarra." />
   <link rel="canonical" href="https://ingelimp.com/" />
+  <link rel="icon" href="img/logo.ingelimp.png" type="image/png" />
   <meta name="geo.region" content="EC" />
   <meta name="geo.placename" content="Quito, Pichincha, Ecuador" />
   <meta property="og:locale" content="es_EC" />
@@ -40,16 +41,17 @@
     }
   </script>
 
-  <!-- Estilos principales y del bot modular -->
-  <link rel="stylesheet" href="styles/styles.css" />
-  <link rel="stylesheet" href="ingelimp-bot/css/bot.css" />
+  <!-- Estilos principales y del bot modular (cache busting v4) -->
+  <link rel="stylesheet" href="styles/styles.css?v=4" />
+  <link rel="stylesheet" href="ingelimp-bot/css/bot.css?v=4" />
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     "name": "INGELIMP Ecuador",
     "url": "https://ingelimp.com",
-    "telephone": "+593999999999",
+    "telephone": "+593963244022",
     "email": "cotizaciones@ingelimp.com",
     "address": {
       "@type": "PostalAddress",
@@ -75,7 +77,7 @@
 
   <!-- ==================== HEADER FIJO CON PESTAÑAS ==================== -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
-   <!-- Barra superior con Cobertura más grande, Dirección y Teléfono -->
+    <!-- Barra superior con Cobertura, Dirección y Teléfono Oficial -->
     <div class="bg-ingelimp-navy text-white text-sm sm:text-[15px] py-2.5 px-4">
       <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
         <div class="flex items-center gap-2.5">
@@ -91,8 +93,8 @@
         <div class="flex flex-wrap items-center gap-3 sm:gap-4 text-slate-200 text-xs sm:text-sm font-medium">
           <span class="flex items-center gap-1">📍 <span>Quito, Ecuador</span></span>
           <span class="hidden sm:inline text-slate-500">•</span>
-          <a href="tel:+593999999999" class="hover:text-ingelimp-cyan transition-colors font-bold flex items-center gap-1">
-            📞 <span>+593 99 999 9999</span>
+          <a href="tel:+593963244022" class="hover:text-ingelimp-cyan transition-colors font-bold flex items-center gap-1">
+            📞 <span>+593 96 324 4022</span>
           </a>
           <span class="hidden md:inline text-slate-500">•</span>
           <a href="mailto:cotizaciones@ingelimp.com" class="hidden md:inline hover:text-white transition-colors">
@@ -102,10 +104,10 @@
       </div>
     </div>
 
-    <!-- Barra principal con Logo más grande -->
+    <!-- Barra principal con Logo -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-24 gap-4">
-        <!-- Logo Oficial Más Grande -->
+        <!-- Logo Oficial -->
         <button type="button" onclick="switchTab('inicio')" class="flex items-center focus:outline-none group shrink-0">
           <img src="img/logo.ingelimp.png" alt="INGELIMP Ingeniería de Limpieza" class="h-16 sm:h-20 w-auto object-contain rounded-lg transition-transform duration-200 group-hover:scale-[1.03]" />
         </button>
@@ -114,15 +116,11 @@
         <nav class="hidden lg:flex items-center gap-1.5 bg-ingelimp-slate p-1.5 rounded-2xl border border-slate-200/80" role="tablist">
           <button type="button" onclick="switchTab('inicio')" data-tab="inicio" class="main-tab active px-4 py-2.5 rounded-xl text-sm font-bold transition-all">Inicio</button>
           <button type="button" onclick="switchTab('nosotros')" data-tab="nosotros" class="main-tab px-4 py-2.5 rounded-xl text-sm font-bold transition-all">Nosotros</button>
-          <button type="button" onclick="switchTab('servicios')" data-tab="servicios" class="main-tab px-4 py-2.5 rounded-xl text-sm font-bold transition-all">Servicios y Procesos</button>
-          <button type="button" onclick="switchTab('simulador')" data-tab="simulador" class="main-tab px-4 py-2.5 rounded-xl text-sm font-bold transition-all flex items-center gap-1.5">
-            <span>Simulador</span>
-            <span class="bg-ingelimp-cyan/20 text-ingelimp-cobalt text-[10px] px-1.5 py-0.5 rounded-full">m²</span>
-          </button>
-          <button type="button" onclick="switchTab('contacto')" data-tab="contacto" class="main-tab px-4 py-2.5 rounded-xl text-sm font-bold transition-all">Zonas y Contacto</button>
+          <button type="button" onclick="goToPortfolio()" data-tab="portafolio" class="main-tab px-4 py-2.5 rounded-xl text-sm font-bold transition-all">Portafolio Especializado INGELIMP</button>
+          <button type="button" onclick="switchTab('contacto')" data-tab="contacto" class="main-tab px-4 py-2.5 rounded-xl text-sm font-bold transition-all">Contáctanos</button>
         </nav>
 
-<!-- Variante clara con mejor proporción y presencia -->
+        <!-- Botón Asesor Virtual -->
         <div class="hidden sm:flex items-center shrink-0">
           <button
             type="button"
@@ -147,9 +145,8 @@
     <!-- Navegación Móvil -->
     <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 py-3 space-y-1.5 shadow-lg">
       <button type="button" onclick="switchTab('inicio', true)" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-bold hover:bg-ingelimp-slate text-ingelimp-navy">Inicio</button>
-      <button type="button" onclick="switchTab('nosotros', true)" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-bold hover:bg-ingelimp-slate text-ingelimp-navy">Nosotros y Diferenciales</button>
-      <button type="button" onclick="switchTab('servicios', true)" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-bold hover:bg-ingelimp-slate text-ingelimp-navy">Servicios y Procesos (POEs)</button>
-      <button type="button" onclick="switchTab('simulador', true)" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-bold hover:bg-ingelimp-slate text-ingelimp-navy">Simulador Técnico en m²</button>
+      <button type="button" onclick="switchTab('nosotros', true)" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-bold hover:bg-ingelimp-slate text-ingelimp-navy">Nosotros</button>
+      <button type="button" onclick="goToPortfolio(true)" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-bold hover:bg-ingelimp-slate text-ingelimp-navy">Portafolio Especializado INGELIMP</button>
       <button type="button" onclick="switchTab('contacto', true)" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-bold bg-ingelimp-cobalt text-white">Zonas y Cotización</button>
     </div>
   </header>
@@ -157,14 +154,14 @@
   <!-- ==================== CONTENEDOR PRINCIPAL DE PESTAÑAS ==================== -->
   <main class="min-h-[78vh]">
 
-    <!-- ==================== PESTAÑA 1: INICIO (CARRUSEL + HERO) ==================== -->
+    <!-- ==================== PESTAÑA 1: INICIO (CARRUSEL + HERO + PORTAFOLIO) ==================== -->
     <section id="tab-inicio" class="tab-panel active bg-engineering-grid py-10 lg:py-14">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
 
         <!-- CARRUSEL DE FOTOS DESLIZABLE (SLIDER) -->
         <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-slate-200/80 bg-ingelimp-navy">
           <div id="hero-slider" class="relative h-[380px] sm:h-[460px] lg:h-[500px] w-full">
-            <!-- Los slides se inyectan dinámicamente desde js/app.js para que puedas cambiar fotos fácil -->
+            <!-- Los slides se inyectan dinámicamente desde js/app.js -->
           </div>
 
           <!-- Controles Izquierda / Derecha -->
@@ -193,16 +190,16 @@
             </p>
 
             <div class="flex flex-wrap gap-3 pt-2">
-              <button type="button" onclick="switchTab('simulador')" class="bg-ingelimp-cobalt hover:bg-ingelimp-navy text-white font-bold px-6 py-3.5 rounded-2xl shadow-lg shadow-ingelimp-cobalt/25 transition-all">
-                Simular mi Área en m² →
+              <button type="button" onclick="switchTab('contacto')" class="bg-ingelimp-cobalt hover:bg-ingelimp-navy text-white font-bold px-6 py-3.5 rounded-2xl shadow-lg shadow-ingelimp-cobalt/25 transition-all">
+                Solicitar Cotización Técnica →
               </button>
-              <button type="button" onclick="switchTab('servicios')" class="bg-white hover:bg-slate-50 text-ingelimp-navy border-2 border-slate-200 hover:border-ingelimp-cobalt font-bold px-6 py-3.5 rounded-2xl transition-all">
-                Ver Servicios y Procesos
+              <button type="button" onclick="goToPortfolio()" class="bg-white hover:bg-slate-50 text-ingelimp-navy border-2 border-slate-200 hover:border-ingelimp-cobalt font-bold px-6 py-3.5 rounded-2xl transition-all">
+                Ver Portafolio Especializado
               </button>
             </div>
           </div>
 
-<!-- Panel Control Operativo Moderno -->
+          <!-- Panel Control Operativo Moderno -->
           <div class="lg:col-span-5 bg-ingelimp-navy text-white rounded-3xl p-6 sm:p-7 shadow-2xl border border-slate-800">
             <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
               <div>
@@ -212,7 +209,7 @@
               <span class="bg-ingelimp-cobalt/30 text-ingelimp-cyan text-[11px] font-mono px-2.5 py-1 rounded-lg border border-ingelimp-cyan/30">100% TRAZABLE</span>
             </div>
 
-            <!-- 4 Botones actualizados -->
+            <!-- 10 Botones -->
             <div class="grid grid-cols-2 gap-2 mb-4">
               <button type="button" onclick="setHeroScenario('industrial')" data-scenario="industrial" class="hero-scen-btn active bg-ingelimp-cobalt text-white text-xs font-bold py-2.5 px-3 rounded-xl text-left border border-ingelimp-cyan/40 transition-all">
                 01. Industrial
@@ -229,19 +226,19 @@
               <button type="button" onclick="setHeroScenario('registro')" data-scenario="registro" class="hero-scen-btn bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-bold py-2.5 px-3 rounded-xl text-left border border-white/10 transition-all">
                 05. Registro y monitoreo ambiental
               </button>
-                <button type="button" onclick="setHeroScenario('capacitacion')" data-scenario="capacitacion" class="hero-scen-btn bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-bold py-2.5 px-3 rounded-xl text-left border border-white/10 transition-all">
+              <button type="button" onclick="setHeroScenario('capacitacion')" data-scenario="capacitacion" class="hero-scen-btn bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-bold py-2.5 px-3 rounded-xl text-left border border-white/10 transition-all">
                 06. Capacitación en normativas ACESS y ARCSA
               </button>
-                <button type="button" onclick="setHeroScenario('formacion')" data-scenario="formacion" class="hero-scen-btn bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-bold py-2.5 px-3 rounded-xl text-left border border-white/10 transition-all">
+              <button type="button" onclick="setHeroScenario('formacion')" data-scenario="formacion" class="hero-scen-btn bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-bold py-2.5 px-3 rounded-xl text-left border border-white/10 transition-all">
                 07. Formación profesional
               </button>
-                    <button type="button" onclick="setHeroScenario('alimentos')" data-scenario="alimentos" class="hero-scen-btn bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-bold py-2.5 px-3 rounded-xl text-left border border-white/10 transition-all">
+              <button type="button" onclick="setHeroScenario('alimentos')" data-scenario="alimentos" class="hero-scen-btn bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-bold py-2.5 px-3 rounded-xl text-left border border-white/10 transition-all">
                 08. Alimenticia
               </button>
-                <button type="button" onclick="setHeroScenario('automatizacion')" data-scenario="automatizacion" class="hero-scen-btn bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-bold py-2.5 px-3 rounded-xl text-left border border-white/10 transition-all">
+              <button type="button" onclick="setHeroScenario('automatizacion')" data-scenario="automatizacion" class="hero-scen-btn bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-bold py-2.5 px-3 rounded-xl text-left border border-white/10 transition-all">
                 09. Automatización operativa
               </button>
-                <button type="button" onclick="setHeroScenario('asesoria')" data-scenario="asesoria" class="hero-scen-btn bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-bold py-2.5 px-3 rounded-xl text-left border border-white/10 transition-all">
+              <button type="button" onclick="setHeroScenario('asesoria')" data-scenario="asesoria" class="hero-scen-btn bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-bold py-2.5 px-3 rounded-xl text-left border border-white/10 transition-all">
                 10. Asesoría técnica
               </button>
             </div>
@@ -269,8 +266,8 @@
           </div>
         </div>
 
-        <!-- SECCIÓN DETALLADA DE LOS 10 SERVICIOS (FOTO + TIRA EN ZIGZAG) -->
-        <div class="pt-12 border-t border-slate-200/90 space-y-8">
+        <!-- SECCIÓN DETALLADA DE LOS 10 SERVICIOS (PORTAFOLIO ESPECIALIZADO INGELIMP) -->
+        <div id="portafolio-especializado" class="pt-12 border-t border-slate-200/90 space-y-8 scroll-mt-28">
           <div class="text-center max-w-3xl mx-auto space-y-2">
             <span class="inline-block bg-ingelimp-cobalt/10 text-ingelimp-cobalt text-xs font-extrabold uppercase tracking-widest px-3.5 py-1 rounded-full">
               Portafolio Especializado INGELIMP
@@ -289,37 +286,68 @@
       </div>
     </section>
 
-    <!-- ==================== PESTAÑA 2: NOSOTROS (HISTORIA + POR QUÉ CONTRATARNOS) ==================== -->
+    <!-- ==================== PESTAÑA 2: NOSOTROS (RENOVADA) ==================== -->
     <section id="tab-nosotros" class="tab-panel py-12 lg:py-16 bg-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
         <div class="grid lg:grid-cols-12 gap-10 items-center">
-          <div class="lg:col-span-6 space-y-4">
-            <span class="text-xs font-extrabold uppercase tracking-widest text-ingelimp-cobalt">Nuestra Historia y Propósito</span>
-            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-ingelimp-navy">¿Quiénes somos en INGELIMP?</h2>
-            <p class="text-slate-600 leading-relaxed">
-              <strong>INGELIMP (Ingeniería de Limpieza)</strong> nace con la convicción de profesionalizar un sector históricamente empírico. Combinamos dirección técnica en ingeniería, bioseguridad hospitalaria y control de calidad para entregar ambientes impecables, seguros y auditables.
+          <div class="lg:col-span-6 space-y-5">
+            <div class="inline-flex items-center gap-2 bg-ingelimp-cobalt/10 text-ingelimp-cobalt px-3.5 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-widest">
+              <span>+8 Años de Trayectoria en Campo</span>
+            </div>
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-ingelimp-navy leading-tight">
+              ¿Quiénes somos en INGELIMP?
+            </h2>
+            <p class="text-slate-600 leading-relaxed text-base">
+              <strong>INGELIMP - Ingeniería de Limpieza</strong> nace respaldada por la experiencia de profesionales con <strong>más de 8 años liderando operaciones en todos los sectores de la limpieza</strong>: hospitalario, industrial, alimenticio, comercial y proyectos especiales.
             </p>
+            <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+              Unimos la <strong>ingeniería con la limpieza profesional</strong> para transformar una labor tradicionalmente empírica en un <strong>servicio técnico especializado para cada área</strong>, basado en protocolos medibles, bioseguridad, trazabilidad digital y control estricto de calidad.
+            </p>
+
             <div class="grid sm:grid-cols-2 gap-4 pt-2">
               <div class="bg-ingelimp-slate p-5 rounded-2xl border border-slate-200/80">
-                <h3 class="font-display font-extrabold text-ingelimp-navy text-base mb-1.5">Qué Buscamos (Misión)</h3>
-                <p class="text-xs text-slate-600 leading-relaxed">Elevar el estándar sanitario de empresas, clínicas e industrias mediante protocolos medibles, químicos certificados y personal capacitado.</p>
+                <h3 class="font-display font-extrabold text-ingelimp-navy text-base mb-1.5">Nuestra Misión</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">Brindar soluciones técnicas de limpieza, desinfección y monitoreo ambiental diseñadas a la medida de cada instalación, protegiendo la salud, los activos y el cumplimiento normativo de nuestros clientes.</p>
               </div>
               <div class="bg-ingelimp-slate p-5 rounded-2xl border border-slate-200/80">
-                <h3 class="font-display font-extrabold text-ingelimp-navy text-base mb-1.5">Hacia Dónde Vamos</h3>
-                <p class="text-xs text-slate-600 leading-relaxed">Ser el referente técnico en Ecuador en limpieza especializada con trazabilidad digital y cero contaminación cruzada.</p>
+                <h3 class="font-display font-extrabold text-ingelimp-navy text-base mb-1.5">Nuestra Visión</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">Consolidarnos como el aliado estratégico líder en Ecuador en ingeniería de limpieza y trazabilidad operativa, elevando el estándar sanitario en cada industria donde operamos.</p>
               </div>
             </div>
           </div>
 
           <div class="lg:col-span-6">
-            <div class="bg-gradient-to-br from-ingelimp-navy to-ingelimp-cobalt rounded-3xl p-8 text-white shadow-xl space-y-5">
-              <h3 class="font-display text-2xl font-extrabold">¿Por qué contratarnos?</h3>
-              <ul class="space-y-3.5 text-sm">
-                <li class="flex items-start gap-3"><span class="w-6 h-6 rounded-full bg-ingelimp-cyan text-ingelimp-navy font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span><span><strong>Dosificación exacta:</strong> Protegemos tus pisos, muebles y equipos evitando mezclas empíricas corrosivas.</span></li>
-                <li class="flex items-start gap-3"><span class="w-6 h-6 rounded-full bg-ingelimp-cyan text-ingelimp-navy font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span><span><strong>Cero contaminación cruzada:</strong> Segregación estricta de paños y mopas por código de colores.</span></li>
-                <li class="flex items-start gap-3"><span class="w-6 h-6 rounded-full bg-ingelimp-cyan text-ingelimp-navy font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span><span><strong>Respaldo documental:</strong> Hojas de seguridad (MSDS), fichas técnicas y checklists de supervisión por turno.</span></li>
-                <li class="flex items-start gap-3"><span class="w-6 h-6 rounded-full bg-ingelimp-cyan text-ingelimp-navy font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span><span><strong>Personal asegurado y capacitado:</strong> Técnicos uniformados con EPP completo y entrenamiento continuo.</span></li>
+            <div class="bg-gradient-to-br from-ingelimp-navy via-[#0F2A52] to-ingelimp-cobalt rounded-3xl p-8 text-white shadow-2xl space-y-6 border border-white/10">
+              <div class="space-y-1">
+                <span class="text-[11px] font-bold uppercase tracking-widest text-ingelimp-cyan">Ventaja Competitiva Real</span>
+                <h3 class="font-display text-2xl sm:text-3xl font-extrabold">¿Por qué elegir a INGELIMP?</h3>
+              </div>
+
+              <ul class="space-y-4 text-sm">
+                <li class="flex items-start gap-3.5">
+                  <span class="w-6 h-6 rounded-full bg-ingelimp-cyan text-ingelimp-navy font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                  <span><strong>+8 años de experiencia multisectorial:</strong> Conocemos a fondo la exigencia operativa de hospitales, plantas industriales, industria alimenticia, oficinas y entregas de obra.</span>
+                </li>
+                <li class="flex items-start gap-3.5">
+                  <span class="w-6 h-6 rounded-full bg-ingelimp-cyan text-ingelimp-navy font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                  <span><strong>Ingeniería aplicada a cada área:</strong> No usamos fórmulas genéricas; diseñamos protocolos (POEs), diluciones exactas en ml/L y código de colores específicos para cada riesgo.</span>
+                </li>
+                <li class="flex items-start gap-3.5">
+                  <span class="w-6 h-6 rounded-full bg-ingelimp-cyan text-ingelimp-navy font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                  <span><strong>Trazabilidad digital y validación real:</strong> Control verificable por turno, monitoreo por luminometría ATP y reportes listos para auditorías ACESS, ARCSA y BPM.</span>
+                </li>
+                <li class="flex items-start gap-3.5">
+                  <span class="w-6 h-6 rounded-full bg-ingelimp-cyan text-ingelimp-navy font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                  <span><strong>Respaldo documental y seguridad (SST):</strong> Técnicos capacitados con EPP completo, fichas técnicas, hojas de seguridad (MSDS) y supervisión continua.</span>
+                </li>
               </ul>
+
+              <div class="pt-3 border-t border-white/15 flex flex-wrap items-center justify-between gap-3">
+                <span class="text-xs text-slate-200">¿Listo para elevar el estándar de tus instalaciones?</span>
+                <button type="button" onclick="switchTab('contacto')" class="bg-white hover:bg-ingelimp-cyan text-ingelimp-navy font-extrabold text-xs px-4 py-2.5 rounded-xl transition-all">
+                  Solicitar Diagnóstico →
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -330,159 +358,29 @@
           <div class="grid md:grid-cols-3 gap-6">
             <div class="rounded-3xl border border-slate-200 p-6 bg-ingelimp-slate/50">
               <div class="text-ingelimp-cobalt font-display font-extrabold text-lg mb-3">01. Dilución Química</div>
-              <p class="text-xs bg-white p-3.5 rounded-xl border border-emerald-200 mb-2.5"><strong class="text-emerald-700 block mb-0.5">✓ INGELIMP</strong>Proporciones calibradas en ml/L según pH y tipo de suciedad.</p>
-              <p class="text-xs bg-slate-100 p-3.5 rounded-xl text-slate-500"><strong class="text-rose-600 block mb-0.5">✕ Tradicional</strong>Mezclas "al ojo" que dejan residuos o dañan acabados.</p>
+              <p class="text-xs bg-white p-3.5 rounded-xl border border-emerald-200 mb-2.5"><strong class="text-emerald-700 block mb-0.5">✓ INGELIMP</strong>Proporciones calibradas en ml/L según pH, superficie y carga biológica.</p>
+              <p class="text-xs bg-slate-100 p-3.5 rounded-xl text-slate-500"><strong class="text-rose-600 block mb-0.5">✕ Tradicional</strong>Mezclas "al ojo" que dejan residuos o deterioran acabados y equipos.</p>
             </div>
             <div class="rounded-3xl border border-slate-200 p-6 bg-ingelimp-slate/50">
-              <div class="text-ingelimp-cobalt font-display font-extrabold text-lg mb-3">02. Trazabilidad</div>
-              <p class="text-xs bg-white p-3.5 rounded-xl border border-emerald-200 mb-2.5"><strong class="text-emerald-700 block mb-0.5">✓ INGELIMP</strong>Código de colores por zona y bitácoras de control firmadas.</p>
-              <p class="text-xs bg-slate-100 p-3.5 rounded-xl text-slate-500"><strong class="text-rose-600 block mb-0.5">✕ Tradicional</strong>El mismo trapo recorre baños y escritorios sin control.</p>
+              <div class="text-ingelimp-cobalt font-display font-extrabold text-lg mb-3">02. Control y Trazabilidad</div>
+              <p class="text-xs bg-white p-3.5 rounded-xl border border-emerald-200 mb-2.5"><strong class="text-emerald-700 block mb-0.5">✓ INGELIMP</strong>Código de colores por zona, control digital QR y verificación ATP.</p>
+              <p class="text-xs bg-slate-100 p-3.5 rounded-xl text-slate-500"><strong class="text-rose-600 block mb-0.5">✕ Tradicional</strong>El mismo paño recorre baños y áreas críticas sin evidencia ni control.</p>
             </div>
             <div class="rounded-3xl border border-slate-200 p-6 bg-ingelimp-slate/50">
               <div class="text-ingelimp-cobalt font-display font-extrabold text-lg mb-3">03. Insumos y Auditoría</div>
-              <p class="text-xs bg-white p-3.5 rounded-xl border border-emerald-200 mb-2.5"><strong class="text-emerald-700 block mb-0.5">✓ INGELIMP</strong>Químicos biodegradables con Registro Sanitario y MSDS.</p>
-              <p class="text-xs bg-slate-100 p-3.5 rounded-xl text-slate-500"><strong class="text-rose-600 block mb-0.5">✕ Tradicional</strong>Productos genéricos a granel sin respaldo técnico.</p>
+              <p class="text-xs bg-white p-3.5 rounded-xl border border-emerald-200 mb-2.5"><strong class="text-emerald-700 block mb-0.5">✓ INGELIMP</strong>Químicos certificados con Registro Sanitario, MSDS y respaldo ACESS/ARCSA.</p>
+              <p class="text-xs bg-slate-100 p-3.5 rounded-xl text-slate-500"><strong class="text-rose-600 block mb-0.5">✕ Tradicional</strong>Productos genéricos a granel sin documentación ni respaldo técnico.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== PESTAÑA 3: SERVICIOS Y MÉTODOS / PROCESOS ==================== -->
-    <section id="tab-servicios" class="tab-panel py-12 lg:py-16 bg-white">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div>
-            <span class="text-xs font-extrabold uppercase tracking-widest text-ingelimp-cobalt">Portafolio &amp; POEs</span>
-            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-ingelimp-navy mt-1">Servicios, Métodos y Procesos</h2>
-            <p class="text-slate-600 text-sm mt-2">Explora cada línea de servicio, inspecciona el paso a paso técnico o agrega tus propios procesos personalizados.</p>
-          </div>
-          <button type="button" onclick="toggleAddProcessBox()" class="bg-ingelimp-navy hover:bg-ingelimp-cobalt text-white text-xs font-bold px-4 py-3 rounded-xl transition-all shrink-0">
-            + Agregar Método / Proceso
-          </button>
-        </div>
-
-        <!-- Panel rápido para subir/agregar un nuevo método o proceso -->
-        <div id="add-process-box" class="hidden bg-ingelimp-slate border border-ingelimp-cobalt/30 rounded-2xl p-5 space-y-4">
-          <div class="flex items-center justify-between">
-            <h3 class="font-display font-bold text-ingelimp-navy text-base">Cargar Nuevo Método / Proceso (POE)</h3>
-            <button type="button" onclick="toggleAddProcessBox()" class="text-xs font-bold text-slate-500 hover:text-ingelimp-navy">Cerrar ✕</button>
-          </div>
-          <div class="grid sm:grid-cols-3 gap-3">
-            <input type="text" id="new-proc-title" placeholder="Nombre del servicio o proceso" class="bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-medium outline-none focus:border-ingelimp-cobalt" />
-            <input type="text" id="new-proc-dilution" placeholder="Dilución / Químico (ej. Neutro 1:100)" class="bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-medium outline-none focus:border-ingelimp-cobalt" />
-            <select id="new-proc-cat" class="bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold outline-none">
-              <option value="corporativo">Corporativo &amp; Oficinas</option>
-              <option value="clinico">Clínico &amp; Bioseguridad</option>
-              <option value="industrial">Industrial &amp; BPM</option>
-              <option value="postconstruccion">Post-Construcción</option>
-              <option value="pisos">Pisos &amp; Fachadas</option>
-            </select>
-          </div>
-          <textarea id="new-proc-steps" rows="2" placeholder="Escribe los pasos separados por punto y coma (;) Ej: Barrido en seco; Aplicación de químico; Secado y control..." class="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs outline-none focus:border-ingelimp-cobalt"></textarea>
-          <button type="button" onclick="addCustomProcess()" class="bg-ingelimp-cobalt hover:bg-ingelimp-navy text-white text-xs font-bold px-5 py-2.5 rounded-xl">Guardar en Catálogo</button>
-        </div>
-
-        <!-- Filtros -->
-        <div class="flex flex-wrap gap-2" id="service-filters">
-          <button type="button" data-filter="todos" class="filter-tab active bg-ingelimp-navy text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-bold">Todos</button>
-          <button type="button" data-filter="corporativo" class="filter-tab bg-ingelimp-slate text-slate-700 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold">Corporativo</button>
-          <button type="button" data-filter="clinico" class="filter-tab bg-ingelimp-slate text-slate-700 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold">Clínico</button>
-          <button type="button" data-filter="industrial" class="filter-tab bg-ingelimp-slate text-slate-700 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold">Industrial BPM</button>
-          <button type="button" data-filter="postconstruccion" class="filter-tab bg-ingelimp-slate text-slate-700 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold">Post-Obra</button>
-          <button type="button" data-filter="pisos" class="filter-tab bg-ingelimp-slate text-slate-700 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold">Pisos &amp; Fachadas</button>
-        </div>
-
-        <!-- Grid de Servicios -->
-        <div id="services-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-      </div>
-    </section>
-
-    <!-- ==================== PESTAÑA 4: SIMULADOR TÉCNICO ==================== -->
-    <section id="tab-simulador" class="tab-panel py-12 lg:py-16 bg-engineering-grid">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-10">
-          <span class="inline-block bg-ingelimp-cobalt/10 text-ingelimp-cobalt text-xs font-extrabold uppercase tracking-widest px-3.5 py-1 rounded-full mb-2">Cálculo Operativo en Vivo</span>
-          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-ingelimp-navy">Simulador Técnico en m²</h2>
-          <p class="text-slate-600 text-sm mt-2">Calcula técnicos recomendados, horas por jornada y protocolo químico antes de cotizar.</p>
-        </div>
-
-        <div class="grid lg:grid-cols-12 gap-8 items-stretch">
-          <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-200/80 space-y-6">
-            <div>
-              <label for="sim-type" class="block text-sm font-bold text-ingelimp-navy mb-2">1. Tipo de Instalación</label>
-              <select id="sim-type" onchange="updateSimulator()" class="w-full bg-ingelimp-slate border border-slate-300 text-ingelimp-navy font-semibold text-sm rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-ingelimp-cobalt">
-                <option value="Corporativo & Oficinas">Corporativo, Oficinas y Edificios</option>
-                <option value="Clínico & Bioseguridad">Clínicas, Consultorios y Laboratorios</option>
-                <option value="Industrial & BPM">Plantas Industriales y Bodegas BPM</option>
-                <option value="Post-Construcción">Limpieza Fina Post-Construcción</option>
-                <option value="Pisos & Fachadas">Tratamiento de Pisos y Fachadas</option>
-              </select>
-            </div>
-
-            <div>
-              <div class="flex items-center justify-between mb-2">
-                <label for="sim-area" class="text-sm font-bold text-ingelimp-navy">2. Superficie Estimada</label>
-                <div class="bg-ingelimp-navy text-white font-mono font-bold px-4 py-1 rounded-xl"><span id="sim-area-val">650</span> m²</div>
-              </div>
-              <input type="range" id="sim-area" min="50" max="5000" step="50" value="650" oninput="updateSimulator()" class="w-full ingelimp-slider my-2" />
-              <div class="flex justify-between text-xs text-slate-400"><span>50 m²</span><span>2,500 m²</span><span>5,000 m²</span></div>
-            </div>
-
-            <div>
-              <label class="block text-sm font-bold text-ingelimp-navy mb-2">3. Frecuencia</label>
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                <button type="button" onclick="setSimOption('freq','Puntual')" data-val="Puntual" class="sim-freq-btn bg-ingelimp-slate text-slate-700 border border-slate-200 py-2.5 rounded-xl text-xs font-bold">Puntual</button>
-                <button type="button" onclick="setSimOption('freq','Diario')" data-val="Diario" class="sim-freq-btn active bg-ingelimp-cobalt text-white border border-ingelimp-cobalt py-2.5 rounded-xl text-xs font-bold">Diario</button>
-                <button type="button" onclick="setSimOption('freq','Interdiario')" data-val="Interdiario" class="sim-freq-btn bg-ingelimp-slate text-slate-700 border border-slate-200 py-2.5 rounded-xl text-xs font-bold">Interdiario</button>
-                <button type="button" onclick="setSimOption('freq','Semanal')" data-val="Semanal" class="sim-freq-btn bg-ingelimp-slate text-slate-700 border border-slate-200 py-2.5 rounded-xl text-xs font-bold">Semanal</button>
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-sm font-bold text-ingelimp-navy mb-2">4. Nivel de Criticidad</label>
-              <div class="grid sm:grid-cols-3 gap-2">
-                <button type="button" onclick="setSimOption('crit','Estándar')" data-val="Estándar" class="sim-crit-btn bg-ingelimp-slate text-slate-700 border border-slate-200 p-3 rounded-xl text-xs font-bold text-left">Estándar</button>
-                <button type="button" onclick="setSimOption('crit','Alto Tráfico')" data-val="Alto Tráfico" class="sim-crit-btn active bg-ingelimp-cobalt text-white border border-ingelimp-cobalt p-3 rounded-xl text-xs font-bold text-left">Alto Tráfico</button>
-                <button type="button" onclick="setSimOption('crit','Área Crítica-Estéril')" data-val="Área Crítica-Estéril" class="sim-crit-btn bg-ingelimp-slate text-slate-700 border border-slate-200 p-3 rounded-xl text-xs font-bold text-left">Área Crítica-Estéril</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="lg:col-span-5 bg-ingelimp-navy text-white rounded-3xl p-6 sm:p-8 shadow-2xl flex flex-col justify-between">
-            <div class="space-y-5">
-              <div class="flex items-center justify-between border-b border-white/10 pb-3">
-                <span class="text-xs font-bold uppercase tracking-widest text-ingelimp-cyan">Diagnóstico Preliminar</span>
-                <span id="sim-code" class="text-xs font-mono text-slate-300">REF-ING-650</span>
-              </div>
-              <div class="grid grid-cols-2 gap-3">
-                <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
-                  <span class="text-xs text-slate-400">Dotación</span>
-                  <span id="sim-res-staff" class="text-2xl font-extrabold block mt-1">2 Técnicos</span>
-                </div>
-                <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
-                  <span class="text-xs text-slate-400">Tiempo / Jornada</span>
-                  <span id="sim-res-time" class="text-2xl font-extrabold block mt-1">3.5 Horas</span>
-                </div>
-              </div>
-              <div class="bg-white/5 border border-white/10 rounded-2xl p-4 text-xs space-y-2.5">
-                <div><span class="text-slate-400 block">Protocolo Recomendado:</span><span id="sim-res-protocol" class="font-bold text-ingelimp-cyan text-sm"></span></div>
-                <div class="pt-2 border-t border-white/10"><span class="text-slate-400 block">Equipamiento:</span><span id="sim-res-equip" class="text-slate-200"></span></div>
-              </div>
-            </div>
-
-            <button type="button" onclick="transferSimulatorToForm()" class="mt-6 w-full bg-gradient-to-r from-ingelimp-cobalt to-ingelimp-cyan hover:opacity-95 text-white font-bold py-4 rounded-2xl shadow-lg transition-all">
-              Pasar esta Simulación a Cotización →
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== PESTAÑA 5: ZONAS Y CONTACTO ==================== -->
+    <!-- ==================== PESTAÑA 3: ZONAS Y CONTACTO ==================== -->
     <section id="tab-contacto" class="tab-panel py-12 lg:py-16 bg-ingelimp-navy text-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid lg:grid-cols-12 gap-10 items-start">
+          <!-- Columna Izquierda: Info de Contacto y Zonas -->
           <div class="lg:col-span-5 space-y-6">
             <span class="text-xs font-extrabold uppercase tracking-widest text-ingelimp-cyan">Cobertura y Cotizaciones</span>
             <h2 class="font-display text-3xl sm:text-4xl font-extrabold">Solicita tu Diagnóstico Técnico</h2>
@@ -490,9 +388,15 @@
               Envíanos los detalles de tu empresa o proyecto. Respondemos en menos de 2 horas hábiles con propuesta técnica formal.
             </p>
 
-            <div class="bg-white/5 border border-white/10 rounded-2xl p-5 space-y-2">
-              <span class="text-xs text-slate-400 block">Correo Comercial Oficial</span>
-              <a href="mailto:cotizaciones@ingelimp.ec" class="text-lg font-bold text-ingelimp-cyan hover:underline">cotizaciones@ingelimp.com</a>
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-5 space-y-3">
+              <div>
+                <span class="text-xs text-slate-400 block">Correo Comercial Oficial</span>
+                <a href="mailto:cotizaciones@ingelimp.com" class="text-lg font-bold text-ingelimp-cyan hover:underline">cotizaciones@ingelimp.com</a>
+              </div>
+              <div class="pt-3 border-t border-white/10">
+                <span class="text-xs text-slate-400 block">Teléfono / WhatsApp Comercial</span>
+                <a href="https://wa.me/593963244022" target="_blank" class="text-lg font-bold text-emerald-400 hover:underline">+593 96 324 4022</a>
+              </div>
             </div>
 
             <div class="space-y-2.5">
@@ -502,49 +406,59 @@
                 <span class="bg-white/10 px-3.5 py-2 rounded-xl text-xs font-semibold">Cumbayá y Tumbaco</span>
                 <span class="bg-white/10 px-3.5 py-2 rounded-xl text-xs font-semibold">Valle de los Chillos</span>
                 <span class="bg-white/10 px-3.5 py-2 rounded-xl text-xs font-semibold">Machachi y Sur Industrial</span>
+                <span class="bg-white/10 px-3.5 py-2 rounded-xl text-xs font-semibold">Latacunga</span>
+                <span class="bg-white/10 px-3.5 py-2 rounded-xl text-xs font-semibold">Ambato</span>
+                <span class="bg-white/10 px-3.5 py-2 rounded-xl text-xs font-semibold">Ibarra</span>
               </div>
             </div>
           </div>
 
+          <!-- Columna Derecha: Tarjeta Blanca del Formulario -->
           <div class="lg:col-span-7 bg-white text-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl">
             <form id="lead-form" onsubmit="handleLeadSubmit(event)" class="space-y-4" novalidate>
               <h3 class="font-display text-xl font-extrabold text-ingelimp-navy">Formulario de Cotización</h3>
               <div id="form-error-box" class="hidden bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold px-4 py-3 rounded-xl"></div>
 
               <div class="grid sm:grid-cols-2 gap-4">
-                <input type="text" id="lead-name" required placeholder="Nombre de contacto *" class="w-full bg-ingelimp-slate border border-slate-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-ingelimp-cobalt" />
-                <input type="text" id="lead-company" required placeholder="Empresa o Institución *" class="w-full bg-ingelimp-slate border border-slate-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-ingelimp-cobalt" />
+                <div>
+                  <label for="lead-name" class="block text-xs font-bold text-ingelimp-navy mb-1.5">
+                    Ingresa tu nombre *
+                  </label>
+                  <input type="text" id="lead-name" required placeholder="Ej. Juan Pérez" class="w-full bg-ingelimp-slate border border-slate-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-ingelimp-cobalt" />
+                </div>
+
+                <div>
+                  <label for="lead-company" class="block text-xs font-bold text-ingelimp-navy mb-1.5">
+                    Ingresa el nombre de tu empresa (si dispones)
+                  </label>
+                  <input type="text" id="lead-company" placeholder="Opcional" class="w-full bg-ingelimp-slate border border-slate-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-ingelimp-cobalt" />
+                </div>
               </div>
 
               <div class="grid sm:grid-cols-2 gap-4">
-                <input type="tel" id="lead-phone" required placeholder="Teléfono / WhatsApp *" class="w-full bg-ingelimp-slate border border-slate-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-ingelimp-cobalt" />
-                <input type="email" id="lead-email" required placeholder="Correo electrónico *" class="w-full bg-ingelimp-slate border border-slate-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-ingelimp-cobalt" />
+                <div>
+                  <label for="lead-phone" class="block text-xs font-bold text-ingelimp-navy mb-1.5">
+                    Ingresa tu teléfono / WhatsApp *
+                  </label>
+                  <input type="tel" id="lead-phone" required placeholder="Ej. 099 123 4567" class="w-full bg-ingelimp-slate border border-slate-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-ingelimp-cobalt" />
+                </div>
+
+                <div>
+                  <label for="lead-email" class="block text-xs font-bold text-ingelimp-navy mb-1.5">
+                    Ingresa tu correo electrónico (opcional)
+                  </label>
+                  <input type="email" id="lead-email" placeholder="Si no tienes, no hay problema" class="w-full bg-ingelimp-slate border border-slate-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-ingelimp-cobalt" />
+                </div>
               </div>
 
-              <div class="grid sm:grid-cols-2 gap-4">
-                <select id="lead-service" class="w-full bg-ingelimp-slate border border-slate-200 rounded-xl px-4 py-3 text-sm font-semibold text-ingelimp-navy outline-none">
-                  <option value="Registro y Monitoreo Ambiental"> Registro y Monitoreo Ambiental</option>
-                  <option value="Limpieza y desinfección Hospitalaria">Limpieza y desinfección Hospitalaria</option>
-                  <option value="Limpieza y desinfección Industrial">Limpieza y desinfección Industrial &amp; BPM</option>
-                  <option value="Limpieza y desinfección Alimenticia">Limpieza y desinfección Alimenticia</option>
-                  <option value="Limpieza y desinfección Comercial">Limpieza y desinfección Comercial</option>
-                  <option value="Limpiezas especiales (alturas, sitios confinados, lavados de piso)">Limpiezas especiales (alturas, sitios confinados, lavados de piso)</option>
-                  <option value="Capacitación normativa ACESS y ARCSA">Capacitación normativa ACESS y ARCSA</option>
-                  <option value="Capacitación para técnicos en limpieza">Capacitación para técnicos en limpieza</option>
-                  <option value="Automatización Operativa">Automatización Operativa</option>
-                  <option value="Asesoría Técnica en higiene ambiental">Asesoría Técnica</option>
-                </select>
-                <select id="lead-zone" class="w-full bg-ingelimp-slate border border-slate-200 rounded-xl px-4 py-3 text-sm font-semibold text-ingelimp-navy outline-none">
-                  <option value="Quito Norte / Centro">Quito Norte / Centro</option>
-                  <option value="Cumbayá / Tumbaco">Cumbayá / Tumbaco</option>
-                  <option value="Valle de los Chillos">Valle de los Chillos</option>
-                  <option value="Machachi / Sur Industrial">Machachi / Sur Industrial</option>
-                </select>
+              <div>
+                <label for="lead-details" class="block text-xs font-bold text-ingelimp-navy mb-1.5">
+                  Describe el servicio en el que necesitas que INGELIMP te ayude *
+                </label>
+                <textarea id="lead-details" rows="4" required placeholder="Cuéntanos qué servicio necesitas e indícanos en qué sector o ciudad te encuentras (ej. Quito Norte, Cumbayá, Machachi, Latacunga, Ambato, Ibarra)..." class="w-full bg-ingelimp-slate border border-slate-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-ingelimp-cobalt"></textarea>
               </div>
 
-              <textarea id="lead-details" rows="3" placeholder="Metros cuadrados (m²), frecuencia o detalle técnico..." class="w-full bg-ingelimp-slate border border-slate-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-ingelimp-cobalt"></textarea>
-
-              <button type="submit" class="w-full bg-ingelimp-cobalt hover:bg-ingelimp-navy text-white font-bold py-4 rounded-2xl shadow-lg transition-all">
+              <button type="submit" id="btn-submit-lead" class="w-full bg-ingelimp-cobalt hover:bg-ingelimp-navy text-white font-bold py-4 rounded-2xl shadow-lg transition-all">
                 Enviar Solicitud a cotizaciones@ingelimp.com
               </button>
             </form>
@@ -578,51 +492,23 @@
     </div>
   </footer>
 
-  <!-- ==================== MODAL DE PROTOCOLO PASO A PASO ==================== -->
-  <div id="protocol-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ingelimp-dark/70 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
-      <div class="flex items-start justify-between border-b border-slate-100 pb-4">
-        <div>
-          <span id="modal-badge" class="text-xs font-bold uppercase text-ingelimp-cobalt bg-ingelimp-cobalt/10 px-3 py-1 rounded-full"></span>
-          <h3 id="modal-title" class="font-display text-2xl font-extrabold text-ingelimp-navy mt-2"></h3>
-        </div>
-        <button type="button" onclick="closeProtocolModal()" class="p-2 text-slate-400 hover:text-ingelimp-navy">✕</button>
-      </div>
-      <div class="py-4 space-y-4">
-        <div class="grid sm:grid-cols-2 gap-3 bg-ingelimp-slate p-4 rounded-2xl text-xs">
-          <div><span class="text-slate-500 block">Dilución / Tecnología:</span><strong id="modal-dilution" class="text-ingelimp-navy"></strong></div>
-          <div><span class="text-slate-500 block">Entregable:</span><strong id="modal-deliverable" class="text-ingelimp-cobalt"></strong></div>
-        </div>
-        <ol id="modal-steps" class="space-y-2 text-sm text-slate-700"></ol>
-      </div>
-      <div class="pt-4 border-t border-slate-100 flex justify-end gap-3">
-        <button type="button" onclick="closeProtocolModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">Cerrar</button>
-        <button type="button" id="modal-quote-btn" class="bg-ingelimp-cobalt text-white text-sm font-bold px-5 py-2.5 rounded-xl">Cotizar este Protocolo →</button>
-      </div>
-    </div>
-  </div>
-
-<!-- BOTÓN FLOTANTE REDONDO "COTIZAR AHORA" (AZUL INTENSO INGE) -->
-  <div class="fixed bottom-6 left-6 z-50">
-    <!-- Halo pulsante exterior -->
-    <span class="absolute inset-0 rounded-full bg-ingelimp-cobalt/35 animate-ping pointer-events-none"></span>
+  <!-- BOTÓN FLOTANTE REDONDO "COTIZAR AHORA" (COMPACTO) -->
+  <div class="fixed bottom-4 left-4 z-50">
+    <span class="absolute inset-0 rounded-full bg-ingelimp-cobalt/30 animate-ping pointer-events-none"></span>
 
     <button
       type="button"
       onclick="switchTab('contacto')"
-      class="btn-cotizar-float relative w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-ingelimp-navy hover:bg-ingelimp-cobalt text-white shadow-[0_14px_34px_rgba(11,30,59,0.5)] border-[3px] border-white/85 flex flex-col items-center justify-center gap-1 text-center transition-all duration-300 hover:scale-110 cursor-pointer"
+      class="btn-cotizar-float relative w-16 h-16 sm:w-[76px] sm:h-[76px] rounded-full bg-ingelimp-navy hover:bg-ingelimp-cobalt text-white shadow-[0_10px_24px_rgba(11,30,59,0.45)] border-2 border-white/85 flex flex-col items-center justify-center gap-0.5 text-center transition-all duration-300 hover:scale-105 cursor-pointer"
       aria-label="Cotizar Ahora"
     >
-      <!-- Punto verde activo -->
-      <span class="absolute top-2.5 right-3 w-3 h-3 rounded-full bg-emerald-400 ring-2 ring-ingelimp-navy"></span>
+      <span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-ingelimp-navy"></span>
 
-      <!-- Ícono minimalista -->
-      <svg class="w-6 h-6 sm:w-7 sm:h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg class="w-4 h-4 sm:w-5 sm:h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
       </svg>
 
-      <!-- Texto blanco centrado -->
-      <span class="font-display font-extrabold text-[11px] sm:text-xs uppercase tracking-wide leading-tight px-2">
+      <span class="font-display font-extrabold text-[9px] sm:text-[10px] uppercase tracking-tight leading-none">
         Cotizar<br>Ahora
       </span>
     </button>
@@ -631,8 +517,7 @@
   <!-- PUNTO DE MONTAJE DE TU ROBOT ASESOR MODULAR -->
   <div id="ingelimp-bot-root"></div>
 
-  <script src="js/app.js?v=2"></script>
-  <script src="ingelimp-bot/js/bot.js"></script>
+  <script src="js/app.js?v=4"></script>
+  <script src="ingelimp-bot/js/bot.js?v=4"></script>
 </body>
 </html>
-
