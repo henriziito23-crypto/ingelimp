@@ -335,10 +335,17 @@ async function submitBotLeadToSupabase() {
       throw new Error(data.error || "No se pudo registrar la solicitud.");
     }
 
-    L.ticket = data.codigo_cotizacion || "COT-2026";
+L.ticket = data.codigo_cotizacion || "COT-2026";
     botState.step = "DONE";
 
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "conversion", {
+        send_to: "AW-18616865823/Kgp4CKiJlcYdEJ-om61F"
+      });
+    }
+
     addBubble(
+      
       `✅ <strong>¡Solicitud enviada con éxito (${L.ticket})!</strong><br>
       Tu requerimiento ya fue registrado y enviado automáticamente a <strong>${BOT_CONFIG.corporateEmail}</strong>. Te responderemos en menos de 2 horas hábiles.
       <div class="lead-summary-card">

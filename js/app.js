@@ -330,6 +330,13 @@ async function handleLeadSubmit(e) {
     }
 
     const ticket = data.codigo_cotizacion;
+
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "conversion", {
+        send_to: "AW-18616865823/Kgp4CKiJlcYdEJ-om61F"
+      });
+    }
+
     const summary = `SOLICITUD INGELIMP (${ticket})\nContacto: ${name}\nEmpresa: ${company}\nTeléfono: ${phone}\nCorreo: ${emailParaMostrar}\nDetalle y Sector:\n${details}`;
 
     const mensajeWhatsApp = `Hola INGELIMP, acabo de registrar mi solicitud de cotización (${ticket}) en la web.\n\n*Nombre:* ${name}\n*Empresa:* ${company}\n*Teléfono:* ${phone}\n*Detalle:* ${details}\n\nQuedo atento a su respuesta.`;
