@@ -1,7 +1,7 @@
 const BOT_CONFIG = {
   templatePath: "ingelimp-bot/html/ingelimp-bot.html",
   corporateEmail: "cotizaciones@ingelimp.com",
-  whatsappNumber: "593963244022",
+  whatsappNumber: "593958606227",
   supabaseEdgeUrl: "https://darkylhmhzvdvfgpmkaj.supabase.co/functions/v1/bright-responder",
   supabaseAnonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRhcmt5bGhtaHp2ZHZmZ3Bta2FqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0MzgyNDcsImV4cCI6MjExMjAxNDI0N30.21nw2xrCh0-pXTF-8ulhzzQAS2trwNqO9hJOpHCmvsE"
 };
