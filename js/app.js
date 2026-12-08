@@ -257,7 +257,7 @@ function preselectServiceAndGo(serviceValue) {
 // ================= 5. FORMULARIO DE COTIZACIÓN (SUPABASE + RESEND + WHATSAPP) =================
 const SUPABASE_EDGE_URL = "https://darkylhmhzvdvfgpmkaj.supabase.co/functions/v1/bright-responder";
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRhcmt5bGhtaHp2ZHZmZ3Bta2FqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0MzgyNDcsImV4cCI6MjExMjAxNDI0N30.21nw2xrCh0-pXTF-8ulhzzQAS2trwNqO9hJOpHCmvsE";
-const INGELIMP_WHATSAPP = "593963244022";
+const INGELIMP_WHATSAPP = "593958606227";
 
 function extraerMetros(texto) {
   if (!texto) return null;
