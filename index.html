@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es-EC">
 <head>
-  
+
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -103,6 +103,9 @@ src="https://www.facebook.com/tr?id=1826327588581290&ev=PageView&noscript=1"
   }
   </script>
 </head>
+
+
+
 <body class="bg-ingelimp-slate text-slate-800 antialiased selection:bg-ingelimp-cobalt selection:text-white">
 
   <!-- ==================== HEADER FIJO CON PESTAÑAS ==================== -->
@@ -549,5 +552,14 @@ src="https://www.facebook.com/tr?id=1826327588581290&ev=PageView&noscript=1"
 
   <script src="js/app.js?v=4"></script>
   <script src="ingelimp-bot/js/bot.js?v=4"></script>
+  <script>
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest('a[href*="wa.me"], a[href*="api.whatsapp.com"], #btn-whatsapp-lead');
+      if (link && typeof fbq === 'function') {
+        fbq('track', 'Lead', { content_name: 'whatsapp_contacto' });
+      }
+    });
+  </script>
+  
 </body>
 </html>

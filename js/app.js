@@ -329,11 +329,18 @@ async function handleLeadSubmit(e) {
       throw new Error(data.error || "No se pudo registrar la solicitud.");
     }
 
-    const ticket = data.codigo_cotizacion;
+   const ticket = data.codigo_cotizacion;
 
     if (typeof window.gtag === "function") {
       window.gtag("event", "conversion", {
         send_to: "AW-18616865823/Kgp4CKiJlcYdEJ-om61F"
+      });
+    }
+
+    if (typeof window.fbq === "function") {
+      window.fbq("track", "Lead", {
+        content_name: "formulario_cotizacion",
+        content_category: ticket || "cotizacion_ingelimp"
       });
     }
 
@@ -457,7 +464,7 @@ const HOME_SERVICES_DETAIL = [
     bullets: [
       "Trabajos en alturas y espacios confinados bajo normas SST.",
       "Decapados, recubrimientos, sellados y tratamientos de pisos.",
-      "Limpieza fina post-construcción (fin de obra))."
+      "Limpieza fina post-construcción (fin de obra)."
     ]
   },
   {
