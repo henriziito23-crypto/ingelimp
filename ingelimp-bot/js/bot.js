@@ -1,7 +1,7 @@
 const BOT_CONFIG = {
   templatePath: "ingelimp-bot/html/ingelimp-bot.html",
   corporateEmail: "cotizaciones@ingelimp.com",
-  whatsappNumber: "593958606227",
+  whatsappNumber: "593992911245",
   supabaseEdgeUrl: "https://darkylhmhzvdvfgpmkaj.supabase.co/functions/v1/bright-responder",
   supabaseAnonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRhcmt5bGhtaHp2ZHZmZ3Bta2FqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0MzgyNDcsImV4cCI6MjExMjAxNDI0N30.21nw2xrCh0-pXTF-8ulhzzQAS2trwNqO9hJOpHCmvsE"
 };
@@ -374,7 +374,7 @@ L.ticket = data.codigo_cotizacion || "COT-2026";
     );
     renderChips([
       { label: "🔄 Reintentar envío", action: "RETRY_SEND" },
-      { label: "💬 Enviar por WhatsApp (0963244022)", action: "OPEN_WA", class: "wa" }
+      { label: "💬 Enviar por WhatsApp (0992911245)", action: "OPEN_WA", class: "wa" }
     ]);
   }
 }
@@ -385,6 +385,6 @@ function openWhatsAppDirect() {
   const msg = L.servicio
     ? `Hola INGELIMP${L.ticket ? ` (${L.ticket})` : ""}, deseo cotizar:\n• Servicio: ${L.servicio}\n• Área/Frecuencia: ${L.area}\n• Zona: ${L.ciudad}\n• Contacto: ${L.nombre}${L.empresa ? ` - ${L.empresa}` : ""}\n• Teléfono: ${L.telefono}\n• Correo: ${emailTexto}`
     : `Hola INGELIMP (Ingeniería de Limpieza), vengo desde su página web y deseo información para cotizar un servicio.`;
-  addBubble("Abriendo canal directo de <strong>WhatsApp Comercial (+593 96 324 4022)</strong>...", "bot");
+  addBubble("Abriendo canal directo de <strong>WhatsApp Comercial (+593 99 291 1245)</strong>...", "bot");
   window.open(`https://wa.me/${BOT_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank");
 }
